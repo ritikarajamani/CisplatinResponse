@@ -1,0 +1,2 @@
+config_id,n_estimators,max_depth,max_features,min_samples_leaf,balance,mean_auroc,std_auroc,mean_auprc,std_auprc
+36,300,10,sqrt,5,oversample,0.7025254231052245,0.0575552983077714,0.28340548270999394,0.028521858289675784

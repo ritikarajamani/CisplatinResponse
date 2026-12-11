@@ -1,0 +1,2 @@
+iter,mb,h_dim,marg,lrE,lrCL,epoch,rate,wd,lam,val_auc_mean,val_auc_std,val_auprc_mean,val_auprc_std,n_folds
+45,36,256,3.0,0.001,0.05,100,0.5,0.0001,0.05,0.7465452538631346,0.041926183137893945,0.29402024892814327,0.03276564212500297,5

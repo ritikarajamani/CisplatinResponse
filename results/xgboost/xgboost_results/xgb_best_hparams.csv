@@ -1,0 +1,2 @@
+config_id,n_estimators,max_depth,learning_rate,colsample_bytree,reg_lambda,balance,mean_auroc,std_auroc,mean_auprc,std_auprc
+10,100,2,0.1,0.1,1,weighted,0.7112813465783664,0.0566830267871844,0.24551971854272492,0.04472637169727643
