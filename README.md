@@ -13,6 +13,14 @@ PRISM and gCSI drug response data were obtained through PharmacoDB.
 
 The preprocessed datasets can be found here: [Full Data](https://drive.google.com/drive/folders/16BiM1fmQKLE-4742_MBAXrSKau0Dr0kr?usp=sharing)
 
+## Data Processing Notebooks
+
+- **`01_data_acquisition.ipynb`** — Downloads and extracts expression and drug response data, harmonizes cell line identifiers across datasets, and removes overlapping GDSC cell lines from PRISM and gCSI to establish independent external evaluation sets.
+
+- **`02_data_preprocessing.ipynb`** — Harmonizes gene identifiers, applies rank normalization, generates binary drug response labels for PRISM and gCSI, and prepares completely processed datasets using training-only variance filtering and standardization to prevent data leakage.
+
+These notebooks should be executed sequentially to reproduce the preprocessed datasets used by the model notebooks.
+
 ## Model Notebooks
 
 - **`pathway_informed_hallmark.ipynb`** — Implements a pathway-informed MOLI architecture using MSigDB Hallmark gene sets to restrict gene-to-pathway connections based on known biological associations. Evaluates whether incorporating biological pathway information improves cisplatin response prediction and external generalization.
