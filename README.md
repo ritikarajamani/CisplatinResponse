@@ -1,4 +1,47 @@
-# CisplatinResponse
+# Pathway-Informed MOLI for Cisplatin Response Prediction
 
+This project investigates whether incorporating biological pathway information into deep learning architectures improves cancer drug response prediction and generalization across independent datasets. We extend the Multi-Omics Late Integration (MOLI) framework to explore pathway-informed neural networks, PCA-based dimensionality reduction, and hybrid architectures using gene expression data for cisplatin response prediction.
 
-The processed datasets are too large to store on GitHub. The datasets can be found here: [Full Data](https://drive.google.com/drive/folders/16BiM1fmQKLE-4742_MBAXrSKau0Dr0kr?usp=sharing)
+## Datasets
+
+- **GDSC (Genomics of Drug Sensitivity in Cancer):** Cancer cell line gene expression and drug response data used for model training and five-fold cross-validation.
+- **TCGA (The Cancer Genome Atlas):** Patient gene expression and clinical drug response data used for independent external evaluation.
+- **PRISM:** Cancer cell line drug response data used for independent external evaluation.
+- **gCSI (Genentech Cell Line Screening Initiative):** Cancer cell line drug response data used for independent external evaluation.
+
+PRISM and gCSI drug response data were obtained through PharmacoDB.
+
+The processed datasets can be found here: [Full Data](https://drive.google.com/drive/folders/16BiM1fmQKLE-4742_MBAXrSKau0Dr0kr?usp=sharing)
+
+## Model Notebooks
+
+- **`pathway_informed_hallmark.ipynb`** — Implements a pathway-informed MOLI architecture using MSigDB Hallmark gene sets to restrict gene-to-pathway connections based on known biological associations. Evaluates whether incorporating biological pathway information improves cisplatin response prediction and external generalization.
+
+- **`pathway_informed_reactome.ipynb`** — Extends the Hallmark pathway-informed MOLI architecture using Reactome gene sets to increase gene coverage and pathway representation capacity. Investigates whether broader biological coverage improves predictive performance across independent datasets.
+
+- **`Global_PCA_MOLI.ipynb`** — Applies principal component analysis (PCA) to the gene expression matrix, retaining 256 principal components as input to a fully connected MOLI encoder. Evaluates whether data-driven dimensionality reduction improves generalization without imposing biological pathway constraints.
+
+- **`Pathway_PCA_MOLI.ipynb`** — Applies PCA independently within each Reactome pathway and uses the first principal component of each pathway as input to the MOLI encoder. Investigates whether fixed, biologically organized dimensionality reduction preserves information relevant to cisplatin response prediction.
+
+- **`PCA_Initialized_Reactome_MOLI.ipynb`** — Initializes the trainable gene-to-pathway connection weights of the Reactome-informed MOLI encoder using pathway-specific PCA loadings. Combines unsupervised initialization with supervised representation learning to investigate whether data-driven initialization improves pathway-informed prediction.
+
+- **`Hybrid_Reactome_PCA_MOLI.ipynb`** — Implements a dual-branch MOLI architecture that combines learned Reactome pathway embeddings with global PCA-derived representations through feature concatenation. Investigates whether biological pathway information and data-driven transcriptional representations provide complementary predictive information.
+
+## Data Availability and Disclaimer
+
+The datasets used in this project originate from publicly available research resources and are not owned by the authors of this repository. All rights remain with the respective data providers.
+
+Users should obtain the datasets from their original sources and comply with their respective licensing, access, and data usage requirements. Local data paths in the notebooks may need to be modified before execution.
+
+This project is intended for academic and research purposes only and is not intended for clinical use.
+
+## Acknowledgments
+
+A substantial portion of the code in these notebooks is adapted from the original MOLI implementation by Sharifi-Noghabi et al. (2019). We modified and extended the original framework to incorporate biological pathway information, PCA-based dimensionality reduction, alternative encoder architectures, and an independent external evaluation framework. [MOLI](https://github.com/hosseinshn/MOLI)
+
+We acknowledge the original MOLI authors and the developers and contributors of GDSC, TCGA, PRISM, gCSI, PharmacoDB, MSigDB, and Reactome for making their research resources available.
+
+## Reference
+
+Sharifi-Noghabi, H., Zolotareva, O., Collins, C. C., & Ester, M. (2019). MOLI: multi-omics late integration with deep neural networks for drug response prediction. *Bioinformatics*, 35(14), i501–i509. https://doi.org/10.1093/bioinformatics/btz318
+
