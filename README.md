@@ -17,7 +17,7 @@ The preprocessed datasets can be found here: [Full Data](https://drive.google.co
 
 - **`pathway_informed_hallmark.ipynb`** — Implements a pathway-informed MOLI architecture using MSigDB Hallmark gene sets to restrict gene-to-pathway connections based on known biological associations. Evaluates whether incorporating biological pathway information improves cisplatin response prediction and external generalization.
 
-- **`Randomly_Masked_MOLI.ipynb`** — Implements a randomly masked MOLI architecture as a control for the Hallmark pathway-informed model. Uses the degree-preserving double-edge swapping to randomize gene-to-pathway connections while maintaining the same input genes, hidden units, and sparsity. Includes five-fold cross-validation, hyperparameter optimization, external evaluation on TCGA, PRISM, and gCSI, and a five-seed robustness analysis with identical hyperparameters to investigate whether the biological pathway connectivity provides predictive value beyond sparsity alone.
+- **`Randomly_Masked_MOLI.ipynb`** — Implements a randomly masked MOLI architecture as a control for the Hallmark pathway-informed model. Uses the degree-preserving double-edge swapping to randomize gene-to-pathway connections while maintaining the same input genes, hidden units, and sparsity. Investigates whether the biological pathway connectivity provides predictive value beyond sparsity alone.
 
 - **`pathway_informed_reactome.ipynb`** — Extends the Hallmark pathway-informed MOLI architecture using Reactome gene sets to increase gene coverage and pathway representation capacity. Investigates whether broader biological coverage improves predictive performance across independent datasets.
 
