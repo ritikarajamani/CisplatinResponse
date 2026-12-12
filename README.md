@@ -11,7 +11,7 @@ This project investigates whether incorporating biological pathway information i
 
 PRISM and gCSI drug response data were obtained through PharmacoDB.
 
-The processed datasets can be found here: [Full Data](https://drive.google.com/drive/folders/16BiM1fmQKLE-4742_MBAXrSKau0Dr0kr?usp=sharing)
+The preprocessed datasets can be found here: [Full Data](https://drive.google.com/drive/folders/16BiM1fmQKLE-4742_MBAXrSKau0Dr0kr?usp=sharing)
 
 ## Model Notebooks
 
@@ -29,9 +29,11 @@ The processed datasets can be found here: [Full Data](https://drive.google.com/d
 
 ## Data Availability and Disclaimer
 
-The datasets used in this project originate from publicly available research resources and are not owned by the authors of this repository. All rights remain with the respective data providers.
+The preprocessed datasets used in this project are provided through the Google Drive link above to facilitate reproducibility of our experiments. These datasets are derived from publicly available research resources and have been processed according to our experimental pipeline.
 
-Users should obtain the datasets from their original sources and comply with their respective licensing, access, and data usage requirements. Local data paths in the notebooks may need to be modified before execution.
+We do not claim ownership of the original datasets. All underlying data remain subject to the respective data providers' licensing, access, and usage requirements. Users are responsible for complying with these terms.
+
+Local data paths in the notebooks may need to be modified before execution.
 
 This project is intended for academic and research purposes only and is not intended for clinical use.
 
