@@ -23,6 +23,10 @@ These notebooks should be executed sequentially to reproduce the preprocessed da
 
 ## Model Notebooks
 
+- **`Genomics_Random_Forest.ipynb`** — Implements a GPU Random Forest classifier using RAPIDS cuML as a nonlinear benchmark for cisplatin response prediction. Performs five-fold cross-validation on GDSC across 48 hyperparameter configurations, addresses minority-class oversampling, and evaluates the final model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
+
+- **`Genomics_XGBoost.ipynb`** — Implements a GPU XGBoost classifier as an additional nonlinear benchmark for cisplatin response prediction. Performs five-fold cross-validation on GDSC across 64 hyperparameter configurations, addresses class weighting to manage class imbalance, and evaluates the selected model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
+
 - **`pathway_informed_hallmark.ipynb`** — Implements a pathway-informed MOLI architecture using MSigDB Hallmark gene sets to restrict gene-to-pathway connections based on known biological associations. Evaluates whether incorporating biological pathway information improves cisplatin response prediction and external generalization.
 
 - **`Randomly_Masked_MOLI.ipynb`** — Implements a randomly masked MOLI architecture as a control for the Hallmark pathway-informed model. Uses the degree-preserving double-edge swapping to randomize gene-to-pathway connections while maintaining the same input genes, hidden units, and sparsity. Investigates whether the biological pathway connectivity provides predictive value beyond sparsity alone.
