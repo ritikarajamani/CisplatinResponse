@@ -23,6 +23,10 @@ These notebooks should be executed sequentially to reproduce the preprocessed da
 
 ## Model Notebooks
 
+- **`Original_MOLI.ipynb`** — Recreates the expression-only MOLI baseline for cisplatin response prediction, following the original implementation by Sharifi-Noghabi et al. as closely as possible. Performs a five-fold cross-validated random hyperparameter search on GDSC, trains with combined classification and triplet loss, and evaluates the selected model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
+
+- **`Elastic_Net.ipynb`** — Implements an elastic net logistic regression classifier as a linear benchmark for cisplatin response prediction. Uses all genes and the same five cross-validation folds as MOLI, searches over regularization strength and L1 ratio, and evaluates the selected model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
+
 - **`Genomics_Random_Forest.ipynb`** — Implements a GPU Random Forest classifier using RAPIDS cuML as a nonlinear benchmark for cisplatin response prediction. Performs five-fold cross-validation on GDSC across 48 hyperparameter configurations, addresses minority-class oversampling, and evaluates the final model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
 
 - **`Genomics_XGBoost.ipynb`** — Implements a GPU XGBoost classifier as an additional nonlinear benchmark for cisplatin response prediction. Performs five-fold cross-validation on GDSC across 64 hyperparameter configurations, addresses class weighting to manage class imbalance, and evaluates the selected model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
