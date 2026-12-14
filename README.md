@@ -15,17 +15,17 @@ The preprocessed datasets can be found here: [Full Data](https://drive.google.co
 
 ## Data Processing Notebooks
 
-- **`01_data_acquisition.ipynb`** — Downloads and extracts expression and drug response data, harmonizes cell line identifiers across datasets, and removes overlapping GDSC cell lines from PRISM and gCSI to establish independent external evaluation sets.
+- **`data_acquisition.ipynb`** — Downloads and extracts expression and drug response data, harmonizes cell line identifiers across datasets, and removes overlapping GDSC cell lines from PRISM and gCSI to establish independent external evaluation sets.
 
-- **`02_data_preprocessing.ipynb`** — Harmonizes gene identifiers, applies rank normalization, generates binary drug response labels for PRISM and gCSI, and prepares completely processed datasets using training-only variance filtering and standardization to prevent data leakage.
+- **`data_preprocessing.ipynb`** — Harmonizes gene identifiers, applies rank normalization, generates binary drug response labels for PRISM and gCSI, and prepares completely processed datasets using training-only variance filtering and standardization to prevent data leakage.
 
 These notebooks should be executed sequentially to reproduce the preprocessed datasets used by the model notebooks.
 
 ## Model Notebooks
 
-- **`Original_MOLI.ipynb`** — Recreates the expression-only MOLI baseline for cisplatin response prediction, following the original implementation by Sharifi-Noghabi et al. as closely as possible. Performs a five-fold cross-validated random hyperparameter search on GDSC, trains with combined classification and triplet loss, and evaluates the selected model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
+- **`MOLI_original_OnlyExpression.ipynb`** — Recreates the expression-only MOLI baseline for cisplatin response prediction, following the original implementation by Sharifi-Noghabi et al. as closely as possible. Performs a five-fold cross-validated random hyperparameter search on GDSC, trains with combined classification and triplet loss, and evaluates the selected model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
 
-- **`Elastic_Net.ipynb`** — Implements an elastic net logistic regression classifier as a linear benchmark for cisplatin response prediction. Uses all genes and the same five cross-validation folds as MOLI, searches over regularization strength and L1 ratio, and evaluates the selected model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
+- **`elastic_net.ipynb`** — Implements an elastic net logistic regression classifier as a linear benchmark for cisplatin response prediction. Uses all genes and the same five cross-validation folds as MOLI, searches over regularization strength and L1 ratio, and evaluates the selected model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
 
 - **`Genomics_Random_Forest.ipynb`** — Implements a GPU Random Forest classifier using RAPIDS cuML as a nonlinear benchmark for cisplatin response prediction. Performs five-fold cross-validation on GDSC across 48 hyperparameter configurations, addresses minority-class oversampling, and evaluates the final model on TCGA, PRISM, and gCSI using AUROC and AUPRC.
 
