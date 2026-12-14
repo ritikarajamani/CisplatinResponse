@@ -11,7 +11,7 @@ This project investigates whether incorporating biological pathway information i
 
 PRISM and gCSI drug response data were obtained through PharmacoDB.
 
-The preprocessed datasets can be found here: [Full Data](https://drive.google.com/drive/folders/16BiM1fmQKLE-4742_MBAXrSKau0Dr0kr?usp=sharing)
+The preprocessed datasets can be found here: [Full Data](https://drive.google.com/drive/folders/16BiM1fmQKLE-4742_MBAXrSKau0Dr0kr?usp=sharing). (Google Drive link - Can only access through Columbia account)
 
 ## Data Processing Notebooks
 
